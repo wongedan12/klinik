@@ -1,0 +1,108 @@
+/* Import font Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.social-link {
+  font-size: 1.3rem;
+}
+
+/* Navbar styling umum */
+.custom-navbar {
+  background-color: #6CC3ED; /* hijau utama */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  height: 80px; /* tinggi navbar */
+  padding: 0 !important;
+  display: flex;
+  align-items: stretch; /* biar brand & menu sama tinggi */
+}
+
+.custom-navbar .container-fluid {
+  padding-left: 0; /* biar kiri nempel ke tepi layar */
+  padding-right: 0;
+}
+
+/* Brand / logo area */
+.navbar-brand {
+  background-color: #b6e0f2; /* biru muda */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 25px;
+  height: 100%; /* isi penuh tinggi navbar */
+  margin: 0;
+ 
+}
+
+.brand-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #0a2f63;
+}
+
+/* Styling menu navigasi */
+.nav-link {
+  position: relative;
+  color: #1f3f6b !important;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  margin: 0 10px;
+  transition: all 0.3s ease;
+  padding-bottom: 6px; /* jarak biar garis gak nempel ke teks */
+  text-decoration: none !important;
+}
+
+/* Garis bawah animasi */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #1f3f6b; /* warna garis bawah */
+  transition: width 0.3s ease;
+}
+
+/* Hover → garis muncul */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Aktif → garis tetap muncul */
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Warna teks aktif */
+.nav-link.active {
+  color: #0a2b5a !important;
+}
+
+/* Profil ikon */
+.profile-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Footer */
+.footer {
+  background-color: #a8d3f0;
+  color: #1f3f6b;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 50px;
+}
+
+.footer .text-footer {
+  color: #2f4e75;
+}
+
+.footer a {
+  color: #1f3f6b;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #0a2b5a;
+}

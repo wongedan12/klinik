@@ -1,0 +1,698 @@
+DEBUG - 2025-11-06 17:44:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-11-06 17:44:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-11-06 17:47:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-11-06 17:47:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-11-06 18:05:12 --> mysqli_sql_exception: Table 'klinik.jadwal_dokter' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+#6 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#7 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2025-11-06 18:05:12 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal_dokter' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', [], false)
+ 2 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:05:12 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal_dokter' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', [], false)
+ 4 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:05:12 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadwal_dokter' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', [], false)
+ 5 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+DEBUG - 2025-11-06 18:07:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-11-06 18:07:04 --> mysqli_sql_exception: Table 'klinik.jadwal_dokter' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+#6 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#7 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2025-11-06 18:07:04 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal_dokter' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', [], false)
+ 2 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:07:04 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal_dokter' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', [], false)
+ 4 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:07:04 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadwal_dokter' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal_dokter`.`hari`, `jadwal_dokter`.`jam_mulai`, `jadwal_dokter`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal_dokter` ON `jadwal_dokter`.`dokter_id` = `dokter`.`id`', [], false)
+ 5 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+ERROR - 2025-11-06 18:08:30 --> mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+#6 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#7 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2025-11-06 18:08:30 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 2 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:08:30 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 4 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:08:30 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 5 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+DEBUG - 2025-11-06 18:08:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-11-06 18:08:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-11-06 18:08:37 --> mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+#6 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#7 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2025-11-06 18:08:37 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 2 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:08:37 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 4 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:08:37 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 5 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+ERROR - 2025-11-06 18:12:03 --> mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+#6 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#7 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2025-11-06 18:12:03 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 2 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:12:03 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 4 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:12:03 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.*, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`', [], false)
+ 5 APPPATH\Models\doktermodel.php(18): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+ERROR - 2025-11-06 18:12:37 --> mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+#7 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#9 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#10 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#15 {main}
+CRITICAL - 2025-11-06 18:12:37 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:12:37 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:12:37 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+DEBUG - 2025-11-06 18:12:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-11-06 18:12:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-11-06 18:12:45 --> mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+#7 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#9 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#10 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#15 {main}
+CRITICAL - 2025-11-06 18:12:45 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:12:45 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:12:45 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadwal' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadwal`.`hari`, `jadwal`.`jam_mulai`, `jadwal`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadwal` ON `jadwal`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadwal()
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:15:01 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\DokterModel::getDokterWithJadwal
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Model.php on line 927.
+ 1 APPPATH\Controllers\jadwal.php(11): CodeIgniter\Model->__call('getDokterWithJadwal', [])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+DEBUG - 2025-11-06 18:15:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-11-06 18:15:07 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\DokterModel::getDokterWithJadwal
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Model.php on line 927.
+ 1 APPPATH\Controllers\jadwal.php(11): CodeIgniter\Model->__call('getDokterWithJadwal', [])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+ERROR - 2025-11-06 18:20:55 --> mysqli_sql_exception: Table 'klinik.jadawl' doesn't exist in C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\klinik\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`...', 0)
+#1 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`...')
+#2 C:\xampp\htdocs\klinik\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`...')
+#3 C:\xampp\htdocs\klinik\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`...', Array, false)
+#4 C:\xampp\htdocs\klinik\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\klinik\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\xampp\htdocs\klinik\app\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+#7 C:\xampp\htdocs\klinik\app\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadawl()
+#8 C:\xampp\htdocs\klinik\system\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+#9 C:\xampp\htdocs\klinik\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+#10 C:\xampp\htdocs\klinik\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\xampp\htdocs\klinik\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\xampp\htdocs\klinik\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\xampp\htdocs\klinik\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\xampp\htdocs\klinik\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#15 {main}
+CRITICAL - 2025-11-06 18:20:55 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadawl' doesn't exist
+[Method: GET, Route: jadwal]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadawl()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:20:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'klinik.jadawl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadawl()
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+CRITICAL - 2025-11-06 18:20:55 --> [Caused by] mysqli_sql_exception: Table 'klinik.jadawl' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `dokter`.`id`, `dokter`.`nama`, `dokter`.`spesialis`, `dokter`.`foto`, `jadawl`.`hari`, `jadawl`.`jam_mulai`, `jadawl`.`jam_selesai`
+FROM `dokter`
+LEFT JOIN `jadawl` ON `jadawl`.`dokter_id` = `dokter`.`id`
+ORDER BY `dokter`.`nama` ASC', [], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\doktermodel.php(21): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\jadwal.php(11): App\Models\DokterModel->getDokterWithJadawl()
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+WARNING - 2025-11-06 18:21:55 --> [DEPRECATED] strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in APPPATH\Views\jadwal\index.php on line 40.
+ 1 APPPATH\Views\jadwal\index.php(40): strtotime(null)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\klinik\\app\\Views\\jadwal\\index.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('jadwal/index', [], true)
+ 5 APPPATH\Controllers\jadwal.php(12): view('jadwal/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
+WARNING - 2025-11-06 18:21:55 --> [DEPRECATED] strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in APPPATH\Views\jadwal\index.php on line 40.
+ 1 APPPATH\Views\jadwal\index.php(40): strtotime(null)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\klinik\\app\\Views\\jadwal\\index.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('jadwal/index', [], true)
+ 5 APPPATH\Controllers\jadwal.php(12): view('jadwal/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Jadwal->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Jadwal))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\klinik\\public\\index.php')
